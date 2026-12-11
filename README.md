@@ -1,46 +1,52 @@
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/jafkc2/kc-overlay/total)
-![GitHub Release](https://img.shields.io/github/v/release/jafkc2/kc-overlay?label=última%20versão)
-![Gitea Stars](https://img.shields.io/github/stars/jafkc2/kc-overlay?style=flat&label=estrelas)
-
-![icon](https://github.com/user-attachments/assets/78f663a3-8f36-4f53-a63c-b362259c6489)
+![KC Overlay](docs/kc-overlay-logo.png)
 
 # KC Overlay
 
-Este programa é um simples overlay para visualizar os stats dos jogadores no Mush. Ele mostra o level, winstreak, taxa de vitória e o fkdr de todos os jogadores presentes na sala. Além disso, também avisa se há jogadores usando /nick ou possíveis cheaters.
+Port do [KC Overlay](https://github.com/jafkc2/KC-Overlay) para **Minecraft Forge 1.8.9**, feito por Dorpew. O mod mostra os stats dos jogadores do Mush dentro do jogo, sem abrir o overlay externo.
 
-![image](https://github.com/user-attachments/assets/5c1a5283-8f50-4f0c-a5b4-022b66772d0e)
+A tela traz level, winstreak, WLR, FKDR, KDR, vitórias e derrotas de quem está na sala. Também marca jogadores usando `/nick`, possíveis cheaters, snipers, silenciados e bans.
 
-# Como usar
+## Instalação
 
-Abra o chat e digite o comando /block, aperte espaço e aperte a tecla Tab.
+Use Forge 1.8.9 e coloque `kcoverlay-1.0.0.jar` na pasta `mods`. O jar `-dev.jar` não funciona no jogo e não é gerado no build.
 
-Em seguida, aparecerá a lista de jogadores no chat e no KC Overlay.
+Aperte **L** para abrir. A tecla pode ser alterada em *Opções → Controles → kc overlay*. A lista é sincronizada com a tab do servidor: quando alguém entra ou sai, a tela muda sozinha.
 
-# Comunidade
+Comandos de apoio:
 
-Possui alguma dúvida, sugestão, ou simplesmente quer saber das novidades? Entre no nosso servidor do Discord: https://discord.gg/SKwZSpPCN5
+- `/kcoverlay` abre a tela
+- `/kcoverlay refresh` recarrega a tab
+- `/kcoverlay <nick>` consulta um jogador
 
-# Clients e launchers suportados
+O mod funciona em qualquer servidor multiplayer. No singleplayer ele não abre e avisa no chat. Os stats vêm da API do Mush, então quem nunca jogou lá aparece marcado como `/nick`.
 
-Até o momento, os seguintes clients e launchers recebem suporte:
-* Launcher da Mojang
-* Tlauncher
-* CMClient
-* Badlion
-* Lunar
-* Lunar Qt
-* Silent Client
-* CheatBreaker
-* Legacy Launcher
+## Telas
 
-Caso queira que seja adicionado suporte para outro launcher ou client, solicite no Discord.
+- **Principal** — tabela de jogadores com stats.
+- **Configurações** — modo de stats (Bedwars, The Bridge, Duels, Skywars), escala e posição da janela, transparência, colunas visíveis e carregamento automático.
+- **Ver jogador** — consulta os stats de qualquer jogador pelo nome.
+- **Marcar jogadores** — destaca nomes específicos em vermelho.
+- **Sobre** — créditos e links.
 
-# Como instalar
+A janela pode ser movida com o botão direito ou pela barra no topo. Para redimensionar, arraste o canto inferior direito ou use **Ctrl + roda do mouse**.
 
-Simplesmente acesse https://github.com/jafkc2/KC-Overlay/releases/latest e selecione a versão para seu sistema operacional, como na foto abaixo.
+## Arquivos
 
-![image](https://github.com/user-attachments/assets/1866f393-b8f3-472c-9c0c-903307dfe700)
+A configuração fica em `.minecraft/.kc/overlay/config.json`. Quem usava o projeto anterior mantém as preferências: `kc_overlay_config.json` é importado na primeira execução.
 
-# Agradecimentos especiais ❤️
-**Aos apoiadores incríveis do KC Overlay**
-- Blade88
+## Build
+
+Requisito: JDK 8, baixado automaticamente pelo toolchain do Gradle.
+
+```sh
+./gradlew build
+```
+
+O jar final fica em `build/libs/kcoverlay-1.0.0.jar`.
+
+## Créditos
+
+- KC Overlay original e design: [JafKC](https://github.com/jafkc2/KC-Overlay)
+- Port para Forge 1.8.9: Dorpew
+
+Dúvidas, sugestões ou bugs: https://discord.gg/SKwZSpPCN5

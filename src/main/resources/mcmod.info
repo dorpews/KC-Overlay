@@ -1,0 +1,17 @@
+[
+  {
+    "modid": "kcoverlay",
+    "name": "KC Overlay",
+    "description": "Stats dos jogadores da sala do Mush (Bedwars, The Bridge, Duels, Skywars) dentro do jogo. Port do KC Overlay para Forge 1.8.9.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "https://github.com/dorpew",
+    "updateUrl": "",
+    "authorList": ["Dorpew", "JafKC"],
+    "credits": "Baseado no KC Overlay de JafKC",
+    "logoFile": "",
+    "screenshots": [],
+    "parent": "",
+    "useDependencyInformation": false
+  }
+]
