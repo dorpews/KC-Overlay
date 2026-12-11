@@ -76,13 +76,22 @@ tasks.assemble.get().dependsOn(tasks.named("remapJar"))
 
 tasks.named("build") {
     doLast {
-        layout.buildDirectory.file("libs/${modid}-${modVersion}-dev.jar").get().asFile.delete()
+        val libs = layout.buildDirectory.dir("libs").get().asFile
+        val finalJar = file("$libs/KcOverlay-0.1.0.jar")
+        libs.listFiles()?.forEach { jar ->
+            if (jar.name.endsWith("-dev.jar")) {
+                jar.delete()
+            } else if (jar.name.endsWith(".jar") && jar != finalJar
+                    && !jar.name.endsWith("-sources.jar") && !jar.name.endsWith("-javadoc.jar")) {
+                jar.renameTo(finalJar)
+            }
+        }
 
         val home = System.getenv("HOME") ?: System.getProperty("user.home")
         val downloads = file("$home/storage/downloads")
-        if (downloads.isDirectory) {
+        if (downloads.isDirectory && finalJar.isFile) {
             copy {
-                from(layout.buildDirectory.file("libs/${modid}-${modVersion}.jar"))
+                from(finalJar)
                 into(downloads)
             }
         }

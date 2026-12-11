@@ -8,7 +8,7 @@ A tela traz level, winstreak, WLR, FKDR, KDR, vitórias e derrotas de quem está
 
 ## Instalação
 
-Use Forge 1.8.9 e coloque `kcoverlay-1.0.0.jar` na pasta `mods`. O jar `-dev.jar` não funciona no jogo e não é gerado no build.
+Use Forge 1.8.9 e coloque `KcOverlay-0.1.0.jar` na pasta `mods`. O jar `-dev.jar` não funciona no jogo e não é gerado no build.
 
 Aperte **L** para abrir. A tecla pode ser alterada em *Opções → Controles → kc overlay*. A lista é sincronizada com a tab do servidor: quando alguém entra ou sai, a tela muda sozinha.
 
@@ -42,7 +42,7 @@ Requisito: JDK 8, baixado automaticamente pelo toolchain do Gradle.
 ./gradlew build
 ```
 
-O jar final fica em `build/libs/kcoverlay-1.0.0.jar`.
+O jar final fica em `build/libs/KcOverlay-0.1.0.jar`.
 
 ## Créditos
 
